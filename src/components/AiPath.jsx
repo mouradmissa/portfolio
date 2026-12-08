@@ -1,6 +1,8 @@
+import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import SectionTitle from './SectionTitle'
 import Reveal from './Reveal'
+import LiveDemo from './LiveDemo'
 import { useLanguage } from '../i18n/LanguageContext'
 
 function AiPath() {
@@ -52,8 +54,8 @@ function AiPath() {
         <h3 className="ai-subtitle">{ai.stepsTitle}</h3>
         <div className="ai-steps">
           {ai.steps.map((item, index) => (
+            <Fragment key={item.step}>
             <motion.article
-              key={item.step}
               className="card glass ai-step-card"
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -74,20 +76,32 @@ function AiPath() {
               </ul>
               {item.links?.length ? (
                 <div className="ai-links">
-                  {item.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ai-link"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
+                  {item.links.map((link) => {
+                    const external = link.external !== false && /^https?:/i.test(link.href)
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target={external ? '_blank' : undefined}
+                        rel={external ? 'noreferrer' : undefined}
+                        className="ai-link"
+                      >
+                        {link.label}
+                      </a>
+                    )
+                  })}
                 </div>
               ) : null}
             </motion.article>
+            {item.embed ? (
+              <LiveDemo
+                id={item.embed.id}
+                url={item.embed.url}
+                demo={item.embed}
+                tone="light"
+              />
+            ) : null}
+            </Fragment>
           ))}
         </div>
 

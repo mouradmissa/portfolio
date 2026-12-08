@@ -10,6 +10,7 @@ export const translations = {
       { label: 'Accueil', href: '#home' },
       { label: 'Profil', href: '#about' },
       { label: 'Expérience', href: '#experience' },
+      { label: 'Personnel', href: '#personal' },
       { label: 'Projets', href: '#projects' },
       { label: 'Compétences', href: '#skills' },
       { label: 'Parcours IA', href: '#ai-path' },
@@ -32,6 +33,17 @@ export const translations = {
     experience: {
       eyebrow: 'Expérience',
       title: 'Stages professionnels',
+    },
+    personal: {
+      eyebrow: 'Personnel',
+      title: 'Projet personnel',
+      demo: {
+        title: 'Tester Idevia',
+        text: 'L’atelier est intégré ici. Connecte-toi avec un e-mail ou Google, puis décris une idée. Si la fenêtre Google est bloquée par le navigateur, ouvre Idevia dans un onglet.',
+        open: 'Ouvrir dans un onglet',
+        loading: 'Chargement d’Idevia…',
+        frameTitle: 'Interface de test Idevia',
+      },
     },
     projects: {
       eyebrow: 'Projets',
@@ -119,6 +131,8 @@ export const translations = {
             'Garde-fous : question hors textile sans appel modèle, gravité sévère force « irrécupérable »',
           ],
           links: [
+            { label: 'Tester ici', href: '#textilecycle-test', external: false },
+            { label: 'En ligne', href: 'https://textilecycle-ulis.onrender.com/' },
             {
               label: 'TexTileCycle (équipe)',
               href: 'https://github.com/smailch/Esprit-Applications-web-avanc-es-5TWIN1-2027-TexTileCycle',
@@ -128,6 +142,15 @@ export const translations = {
               href: 'https://github.com/mouradmissa/TexTileCycle-Laravel',
             },
           ],
+          embed: {
+            id: 'textilecycle-test',
+            url: 'https://textilecycle-ulis.onrender.com/',
+            title: 'Tester TexTileCycle',
+            text: 'L’application est intégrée ici. Déclare un vêtement, suis le diagnostic et les ateliers. Pour un plein écran, ouvre le site dans un onglet.',
+            open: 'Ouvrir dans un onglet',
+            loading: 'Chargement de TexTileCycle…',
+            frameTitle: 'Interface de test TexTileCycle',
+          },
         },
         {
           step: '03',
@@ -277,6 +300,24 @@ export const translations = {
         technologies: ['C++'],
       },
     ],
+    personalProjects: [
+      {
+        name: 'Idevia — De l’idée au projet structuré',
+        points: [
+          'Plateforme en trois étapes sur le même dossier : données, interface, présentation',
+          'Génération structurée par Gemini : mind map, acteurs, user stories, UML, base et backlog',
+          'Mind map SVG interactive (zoom, déplacement, repli) et aperçu d’interface via v0',
+          'Présentation Gamma : brief, lecteur intégré, export PPTX, PDF, Markdown et archive',
+          'Connexion Google (Firebase), historique des projets et clés API dans le profil',
+        ],
+        technologies: ['React', 'Vite', 'FastAPI', 'Gemini', 'Firebase'],
+        links: [
+          { label: 'Tester ici', href: '#idevia-test', external: false },
+          { label: 'En ligne', href: 'https://idevia.missaoui-mourad.workers.dev/' },
+          { label: 'GitHub', href: 'https://github.com/mouradmissa/IDEVIA' },
+        ],
+      },
+    ],
     projects: [
       {
         name: 'Shop-Edoo — E-commerce omnicanal (Ooredoo)',
@@ -297,6 +338,19 @@ export const translations = {
           'Stripe',
           'Tailwind CSS',
         ],
+        links: [
+          { label: 'Tester ici', href: '#shopedoo-test', external: false },
+          { label: 'En ligne', href: 'https://shopedoo-web.onrender.com/' },
+        ],
+        embed: {
+          id: 'shopedoo-test',
+          url: 'https://shopedoo-web.onrender.com/',
+          title: 'Tester Shop-Edoo',
+          text: 'La boutique est intégrée ici. Parcours le catalogue, le panier et le parcours d’achat. Pour un plein écran, ouvre le site dans un onglet.',
+          open: 'Ouvrir dans un onglet',
+          loading: 'Chargement de Shop-Edoo…',
+          frameTitle: 'Interface de test Shop-Edoo',
+        },
       },
       {
         name: 'SmartSite — Gestion de chantiers',
@@ -353,7 +407,7 @@ export const translations = {
       },
       {
         title: 'IA & Data',
-        skills: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy'],
+        skills: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy', 'Gemini'],
       },
       {
         title: 'Web sémantique',
@@ -374,6 +428,7 @@ export const translations = {
       { label: 'Home', href: '#home' },
       { label: 'About', href: '#about' },
       { label: 'Experience', href: '#experience' },
+      { label: 'Personal', href: '#personal' },
       { label: 'Projects', href: '#projects' },
       { label: 'Skills', href: '#skills' },
       { label: 'AI Path', href: '#ai-path' },
@@ -396,6 +451,17 @@ export const translations = {
     experience: {
       eyebrow: 'Experience',
       title: 'Professional internships',
+    },
+    personal: {
+      eyebrow: 'Personal',
+      title: 'Personal project',
+      demo: {
+        title: 'Try Idevia',
+        text: 'The workshop is embedded here. Sign in with email or Google, then describe an idea. If the browser blocks the Google window, open Idevia in a new tab.',
+        open: 'Open in a new tab',
+        loading: 'Loading Idevia…',
+        frameTitle: 'Idevia test interface',
+      },
     },
     projects: {
       eyebrow: 'Projects',
@@ -483,6 +549,8 @@ export const translations = {
             'Guardrails: off-topic questions skip the model; severe damage forces “unrecoverable”',
           ],
           links: [
+            { label: 'Try it here', href: '#textilecycle-test', external: false },
+            { label: 'Live', href: 'https://textilecycle-ulis.onrender.com/' },
             {
               label: 'TexTileCycle (team)',
               href: 'https://github.com/smailch/Esprit-Applications-web-avanc-es-5TWIN1-2027-TexTileCycle',
@@ -492,6 +560,15 @@ export const translations = {
               href: 'https://github.com/mouradmissa/TexTileCycle-Laravel',
             },
           ],
+          embed: {
+            id: 'textilecycle-test',
+            url: 'https://textilecycle-ulis.onrender.com/',
+            title: 'Try TexTileCycle',
+            text: 'The app is embedded here. Declare a garment, then follow the diagnosis and the workshops. For a full screen, open the site in a new tab.',
+            open: 'Open in a new tab',
+            loading: 'Loading TexTileCycle…',
+            frameTitle: 'TexTileCycle test interface',
+          },
         },
         {
           step: '03',
@@ -641,6 +718,24 @@ export const translations = {
         technologies: ['C++'],
       },
     ],
+    personalProjects: [
+      {
+        name: 'Idevia — From an idea to a structured project',
+        points: [
+          'Three steps on the same workspace: data, interface, presentation',
+          'Structured Gemini generation: mind map, actors, user stories, UML, database and backlog',
+          'Interactive SVG mind map (zoom, pan, collapse) and interface preview via v0',
+          'Gamma deck: brief, in-page player, PPTX, PDF, Markdown and archive export',
+          'Google sign-in (Firebase), project history and API keys stored in the profile',
+        ],
+        technologies: ['React', 'Vite', 'FastAPI', 'Gemini', 'Firebase'],
+        links: [
+          { label: 'Try it here', href: '#idevia-test', external: false },
+          { label: 'Live', href: 'https://idevia.missaoui-mourad.workers.dev/' },
+          { label: 'GitHub', href: 'https://github.com/mouradmissa/IDEVIA' },
+        ],
+      },
+    ],
     projects: [
       {
         name: 'Shop-Edoo — Omnichannel E-commerce (Ooredoo)',
@@ -661,6 +756,19 @@ export const translations = {
           'Stripe',
           'Tailwind CSS',
         ],
+        links: [
+          { label: 'Try it here', href: '#shopedoo-test', external: false },
+          { label: 'Live', href: 'https://shopedoo-web.onrender.com/' },
+        ],
+        embed: {
+          id: 'shopedoo-test',
+          url: 'https://shopedoo-web.onrender.com/',
+          title: 'Try Shop-Edoo',
+          text: 'The shop is embedded here. Browse the catalog, the cart and checkout. For a full screen, open the site in a new tab.',
+          open: 'Open in a new tab',
+          loading: 'Loading Shop-Edoo…',
+          frameTitle: 'Shop-Edoo test interface',
+        },
       },
       {
         name: 'SmartSite — Construction Management System',
@@ -717,7 +825,7 @@ export const translations = {
       },
       {
         title: 'AI & Data',
-        skills: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy'],
+        skills: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy', 'Gemini'],
       },
       {
         title: 'Semantic Web',

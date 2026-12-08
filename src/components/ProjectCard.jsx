@@ -21,6 +21,24 @@ function ProjectCard({ project, index }) {
           <li key={item}>{item}</li>
         ))}
       </ul>
+      {project.links?.length ? (
+        <div className="ai-links">
+          {project.links.map((link) => {
+            const external = link.external !== false && /^https?:/i.test(link.href)
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noreferrer' : undefined}
+                className="ai-link"
+              >
+                {link.label}
+              </a>
+            )
+          })}
+        </div>
+      ) : null}
     </motion.article>
   )
 }

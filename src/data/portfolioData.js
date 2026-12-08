@@ -81,6 +81,25 @@ export const experiences = [
   },
 ]
 
+export const personalProjects = [
+  {
+    name: 'Idevia — From an idea to a structured project',
+    points: [
+      'Three steps on the same workspace: data, interface, presentation',
+      'Structured Gemini generation: mind map, actors, user stories, UML, database and backlog',
+      'Interactive SVG mind map (zoom, pan, collapse) and interface preview via v0',
+      'Gamma deck: brief, in-page player, PPTX, PDF, Markdown and archive export',
+      'Google sign-in (Firebase), project history and API keys stored in the profile',
+    ],
+    technologies: ['React', 'Vite', 'FastAPI', 'Gemini', 'Firebase'],
+    links: [
+      { label: 'Try it here', href: '#idevia-test', external: false },
+      { label: 'Live', href: 'https://idevia.missaoui-mourad.workers.dev/' },
+      { label: 'GitHub', href: 'https://github.com/mouradmissa/IDEVIA' },
+    ],
+  },
+]
+
 export const projects = [
   {
     name: 'Shop-Edoo — Omnichannel E-commerce (Ooredoo)',
@@ -101,6 +120,19 @@ export const projects = [
       'Stripe',
       'Tailwind CSS',
     ],
+    links: [
+      { label: 'Try it here', href: '#shopedoo-test', external: false },
+      { label: 'Live', href: 'https://shopedoo-web.onrender.com/' },
+    ],
+    embed: {
+      id: 'shopedoo-test',
+      url: 'https://shopedoo-web.onrender.com/',
+      title: 'Try Shop-Edoo',
+      text: 'The shop is embedded here. Browse the catalog, the cart and checkout. For a full screen, open the site in a new tab.',
+      open: 'Open in a new tab',
+      loading: 'Loading Shop-Edoo…',
+      frameTitle: 'Shop-Edoo test interface',
+    },
   },
   {
     name: 'SmartSite — Construction Management System',
@@ -158,7 +190,7 @@ export const skillGroups = [
   },
   {
     title: 'AI & Data',
-    skills: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy'],
+    skills: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy', 'Gemini'],
   },
   {
     title: 'Semantic Web',

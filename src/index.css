@@ -307,6 +307,75 @@ main {
   margin-bottom: 1.5rem;
 }
 
+#personal,
+#idevia-test,
+#shopedoo-test,
+#textilecycle-test {
+  scroll-margin-top: 5.5rem;
+}
+
+.live-demo {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.projects-grid > .live-demo,
+.ai-steps > .live-demo {
+  grid-column: 1 / -1;
+  margin-top: 0.4rem;
+}
+
+.live-demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.live-demo-head p {
+  max-width: 42rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.live-frame {
+  position: relative;
+  height: min(820px, 82vh);
+  min-height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070b1a;
+  box-shadow: var(--shadow);
+}
+
+.live-demo-light .live-frame {
+  background: #f7fbfb;
+}
+
+.live-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: transparent;
+}
+
+.live-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #d6efeb;
+  font-weight: 600;
+}
+
+.live-demo-light .live-loading {
+  color: var(--teal-deep);
+}
+
 .section-eyebrow {
   color: var(--teal-accent);
   font-size: 0.78rem;
@@ -843,6 +912,10 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  #personal .projects-grid {
+    grid-template-columns: minmax(0, 42rem);
+  }
+
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -875,6 +948,15 @@ h3 {
   .section {
     padding: 2.75rem 0;
     scroll-margin-top: 5rem;
+  }
+
+  .live-frame {
+    height: 78vh;
+    min-height: 480px;
+  }
+
+  .live-demo-head .btn-primary {
+    width: 100%;
   }
 
   .nav-content {
@@ -995,4 +1077,360 @@ h3 {
   h1 {
     font-size: 1.7rem;
   }
+}
+
+/* =========================================================
+   ANIMATIONS & INTERACTIVITÉ (ajoutées)
+   ========================================================= */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glow: rgba(26, 154, 138, 0.35);
+}
+
+/* ---------- Mode sombre automatique ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #071a1f;
+    --surface: #0c262d;
+    --text: #e6f3f1;
+    --muted: #93adb1;
+    --border: rgba(214, 239, 235, 0.14);
+    --teal-soft: rgba(26, 154, 138, 0.22);
+    --teal-mist: rgba(26, 154, 138, 0.12);
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(26, 154, 138, 0.2), transparent 40%),
+      radial-gradient(circle at 90% 18%, rgba(26, 154, 138, 0.08), transparent 42%),
+      linear-gradient(180deg, #06161a 0%, var(--bg) 45%, #051216 100%);
+  }
+  h1, h2, h3, .ai-type-card h4, .ai-step-card h4, .ai-subtitle,
+  .meta-list strong, .contact-list a { color: #f0fbf9; }
+  .navbar { background: rgba(7, 26, 31, 0.7); }
+  .navbar-scrolled { background: rgba(7, 26, 31, 0.92); }
+  .glass-panel, .glass { background: rgba(12, 38, 45, 0.72); }
+  .btn-ghost, .lang-switch, .nav-toggle, .ai-app-link { background: rgba(12, 38, 45, 0.8); color: var(--text); }
+  .nav-panel { background: rgba(9, 30, 36, 0.98); }
+  .ai-link { color: var(--text); }
+  .tag-list li { color: #bff0e8; }
+  .live-demo-light .live-frame { background: #0c262d; }
+}
+
+/* ---------- Barre de progression du scroll (CSS pur) ---------- */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 200;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, #1a9a8a, #5fd8c8);
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* ---------- Texte sélectionné + focus propre ---------- */
+::selection { background: var(--teal-accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Fond animé du hero ---------- */
+.hero-gradient {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  left: -8%;
+  bottom: -20%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+  background: radial-gradient(circle, rgba(0, 48, 64, 0.16), transparent 65%);
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-40px, 30px, 0) scale(1.15); }
+}
+
+/* ---------- Séquence d'entrée du hero (un seul moment orchestré) ---------- */
+.hero-text > *,
+.profile-system,
+.hero-actions {
+  animation: rise 0.9s var(--ease-out) both;
+}
+.hero-kicker { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.15s; }
+.hero-role { animation-delay: 0.3s; }
+.profile-system { animation-delay: 0.4s; }
+.hero-intro { animation-delay: 0.55s; }
+.hero-actions { animation-delay: 0.7s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Titre avec dégradé animé */
+.hero h1 {
+  background: linear-gradient(100deg, var(--teal-deep) 20%, var(--teal-accent) 50%, var(--teal-deep) 80%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rise 0.9s var(--ease-out) 0.15s both, sheen 7s linear 1.2s infinite;
+}
+@media (prefers-color-scheme: dark) {
+  .hero h1 {
+    background-image: linear-gradient(100deg, #f0fbf9 20%, #5fd8c8 50%, #f0fbf9 80%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+@keyframes sheen {
+  to { background-position: -220% center; }
+}
+
+/* ---------- Photo de profil : anneau rotatif + flottement ---------- */
+.profile-card-track { animation: float 6s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.profile-card {
+  position: relative;
+  overflow: visible;
+  transition: transform 0.5s var(--ease-spring), box-shadow 0.4s ease;
+}
+.profile-card::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, #1a9a8a, transparent 30%, #5fd8c8 55%, transparent 80%, #1a9a8a);
+  animation: spin 8s linear infinite;
+  filter: blur(2px);
+  opacity: 0.8;
+}
+.profile-card:hover {
+  transform: scale(1.06) rotate(-2deg);
+  box-shadow: 0 24px 50px rgba(0, 48, 64, 0.28), 0 0 0 8px rgba(26, 154, 138, 0.28);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Navigation ---------- */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.nav-links a:hover::after,
+.nav-links a[aria-current='true']::after,
+.nav-links a.active::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--teal-deep); }
+
+.brand { transition: transform 0.5s var(--ease-spring); }
+.brand:hover { transform: rotate(360deg) scale(1.1); }
+
+.lang-btn { transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease; }
+.lang-btn:active { transform: scale(0.92); }
+
+/* ---------- Boutons : reflet + effet magnétique léger ---------- */
+.btn-primary,
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-primary:hover { box-shadow: 0 16px 34px var(--glow); }
+.btn-primary:active,
+.btn-ghost:active { transform: translateY(0) scale(0.97); }
+
+/* ---------- Cartes : spotlight qui suit la souris + élévation ---------- */
+.card,
+.glass-panel {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease, border-color 0.3s ease;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(26, 154, 138, 0.16),
+    transparent 60%
+  );
+}
+.card:hover::before { opacity: 1; }
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(26, 154, 138, 0.4);
+  box-shadow: 0 26px 50px rgba(0, 48, 64, 0.16);
+}
+
+/* Inclinaison 3D (activée par le JS via data-tilt) */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0));
+  transition: transform 0.2s ease-out, box-shadow 0.4s ease;
+  will-change: transform;
+}
+[data-tilt]:hover { --ty: -6px; }
+
+/* ---------- Listes à puces et tags ---------- */
+.bullet-list li,
+.profile-list li { transition: transform 0.3s var(--ease-out), color 0.3s ease; }
+.bullet-list li:hover,
+.profile-list li:hover { transform: translateX(6px); color: var(--text); }
+.bullet-list li::before,
+.profile-list li::before { transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease; }
+.bullet-list li:hover::before,
+.profile-list li:hover::before {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 5px rgba(26, 154, 138, 0.22);
+}
+
+.tag-list li {
+  transition: transform 0.25s var(--ease-spring), background 0.25s ease, color 0.25s ease;
+  cursor: default;
+}
+.tag-list li:hover {
+  transform: translateY(-3px) scale(1.06);
+  background: var(--teal-accent);
+  color: #fff;
+}
+
+.ai-link { transition: transform 0.25s var(--ease-spring), border-color 0.2s ease, background 0.2s ease; }
+.ai-link:hover { transform: translateY(-2px); }
+
+.ai-step-number { transition: transform 0.4s var(--ease-spring); }
+.ai-step-card:hover .ai-step-number { transform: rotate(-8deg) scale(1.12); }
+
+/* ---------- Titres de section : trait animé ---------- */
+.section-heading { position: relative; padding-bottom: 0.9rem; }
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.2rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--teal-accent), transparent);
+  transition: width 0.6s var(--ease-out);
+}
+.section-heading:hover::after,
+.reveal.is-visible .section-heading::after { width: 7rem; }
+
+/* ---------- Apparition au scroll (nécessite le JS : classe .js sur <html>) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Cadre de démo live ---------- */
+.live-frame { transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease; }
+.live-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px rgba(0, 48, 64, 0.22);
+}
+.live-loading::after {
+  content: '';
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+.live-loading { grid-auto-flow: column; justify-content: center; align-items: center; }
+
+/* ---------- Contact ---------- */
+.contact-list a {
+  position: relative;
+  background: linear-gradient(var(--teal-accent), var(--teal-accent)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease-out), color 0.2s ease;
+}
+.contact-list a:hover { background-size: 100% 2px; }
+
+/* ---------- Curseur lumineux global (suit la souris, desktop uniquement) ---------- */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26, 154, 138, 0.14), transparent 65%);
+  transform: translate3d(var(--cx, -999px), var(--cy, -999px), 0);
+  transition: opacity 0.4s ease;
+}
+main, .footer { position: relative; z-index: 1; }
+@media (hover: none) { .cursor-glow { display: none; } }
+
+/* ---------- Mobile : on allège ---------- */
+@media (max-width: 760px) {
+  .card:hover { transform: none; }
+  [data-tilt] { transform: none !important; }
+  .hero::after { display: none; }
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .cursor-glow { display: none; }
 }

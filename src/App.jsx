@@ -19,7 +19,7 @@ function App() {
         <Hero />
         <About />
         <Experience experiences={t.experiences} />
-        <Projects projects={t.projects} />
+        <Projects projects={t.projects} personalProjects={t.personalProjects} />
         <Skills skillGroups={t.skillGroups} />
         <AiPath />
         <Contact />
